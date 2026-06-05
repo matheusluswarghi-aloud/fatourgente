@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>O que a equipe descobriu nos arquivos de OVNI</title>
+<style>
+  :root{
+    --vermelho:#c4170c;
+    --vermelho-escuro:#9c1109;
+    --verde:#1a8f3c;
+    --verde-escuro:#136b2c;
+    --preto:#1a1a1a;
+    --cinza:#666;
+    --borda:#e2e2e2;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{font-family:Arial,Helvetica,sans-serif;color:var(--preto);background:#f4f4f4;line-height:1.6;-webkit-font-smoothing:antialiased}
+  img{max-width:100%;display:block}
+
+  /* TOPO */
+  .topbar{background:#222;color:#ccc;font-size:12px;text-align:center;padding:6px}
+  .masthead{background:#fff;text-align:center;padding:12px;border-bottom:3px solid var(--vermelho)}
+  .logo{font-family:Georgia,serif;font-weight:900;font-size:24px}
+  .logo span{color:var(--vermelho)}
+
+  /* PROGRESSO */
+  .progress-wrap{max-width:680px;margin:16px auto 0;padding:0 16px}
+  .progress-label{font-size:12px;color:var(--cinza);text-align:center;margin-bottom:6px}
+  .progress-bar{height:8px;background:#ddd;border-radius:99px;overflow:hidden}
+  .progress-fill{height:100%;width:25%;background:var(--verde);border-radius:99px;transition:width .5s ease}
+
+  /* CARD / ETAPAS */
+  .stage{max-width:680px;margin:16px auto 0;padding:0 16px 40px}
+  .card{background:#fff;border-radius:10px;box-shadow:0 2px 14px rgba(0,0,0,.08);padding:26px 22px;display:none;animation:fade .4s ease}
+  .card.active{display:block}
+  @keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+
+  .kicker{display:inline-block;background:#fff3f2;color:var(--vermelho-escuro);font-size:12px;font-weight:bold;text-transform:uppercase;letter-spacing:.5px;padding:4px 10px;border-radius:4px;margin-bottom:14px}
+  .card h2{font-family:Georgia,serif;font-size:26px;line-height:1.22;margin-bottom:14px}
+  .card p{font-size:17px;margin-bottom:15px;color:#222}
+  .card strong{color:#000}
+
+  .imgbox{width:100%;aspect-ratio:16/9;border-radius:8px;background:#0a1124;position:relative;margin:6px 0 18px;overflow:hidden}
+  .imgbox img{width:100%;height:100%;object-fit:cover;filter:blur(2px) brightness(.8);transform:scale(1.06)}
+  .imgbox .lockwrap{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;flex-direction:column;color:#fff;font-size:13px;font-weight:bold;text-align:center;padding:16px;text-shadow:0 1px 5px rgba(0,0,0,.85)}
+  .imgbox .lock{font-size:34px;margin-bottom:8px;filter:drop-shadow(0 2px 4px rgba(0,0,0,.6))}
+
+  .lista{list-style:none;margin:6px 0 18px}
+  .lista li{font-size:17px;padding:9px 0 9px 32px;position:relative;border-bottom:1px dashed var(--borda)}
+  .lista li::before{content:"✓";position:absolute;left:0;top:9px;color:var(--verde);font-weight:bold;font-size:19px}
+
+  .quote{border-left:4px solid var(--vermelho);background:#faf7f7;padding:12px 16px;font-family:Georgia,serif;font-style:italic;font-size:18px;margin:16px 0;border-radius:0 6px 6px 0}
+
+  /* BOTÕES */
+  .btn{display:block;width:100%;border:none;cursor:pointer;color:#fff;font-size:19px;font-weight:bold;text-transform:uppercase;letter-spacing:.4px;padding:18px;border-radius:8px;text-align:center;text-decoration:none;margin-top:8px;transition:transform .08s}
+  .btn-red{background:var(--vermelho);box-shadow:0 4px 0 var(--vermelho-escuro)}
+  .btn-green{background:var(--verde);box-shadow:0 4px 0 var(--verde-escuro);animation:pulse 1.7s infinite}
+  .btn:active{transform:translateY(3px);box-shadow:none}
+  @keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.03)}}
+  .btn-sub{font-size:13px;color:var(--cinza);text-align:center;margin-top:9px}
+
+  /* OFERTA */
+  .oferta-head{text-align:center;margin-bottom:8px}
+  .selo-oferta{display:inline-block;background:var(--vermelho);color:#fff;font-size:12px;font-weight:bold;padding:5px 14px;border-radius:99px;letter-spacing:.5px;margin-bottom:12px}
+  .mock-img{width:185px;margin:6px auto 18px;display:block;border-radius:8px;box-shadow:0 12px 30px rgba(0,0,0,.4)}
+
+  .preco{text-align:center;margin:18px 0}
+  .preco .de{color:var(--cinza);text-decoration:line-through;font-size:18px}
+  .preco .por{font-size:15px;color:#222;margin-top:4px}
+  .preco .valor{font-family:Georgia,serif;font-size:48px;font-weight:900;color:var(--verde);line-height:1}
+  .preco .parc{font-size:14px;color:var(--cinza);margin-top:4px}
+
+  .timer-box{background:#fff3f2;border:1px dashed var(--vermelho);border-radius:8px;text-align:center;padding:12px;margin:16px 0}
+  .timer-box .t-label{font-size:13px;color:var(--vermelho-escuro);font-weight:bold;margin-bottom:6px}
+  .timer{font-family:'Courier New',monospace;font-size:30px;font-weight:bold;color:var(--vermelho)}
+
+  .porque{background:#f7f9fc;border:1px solid #e2e8f2;border-radius:8px;padding:16px 18px;margin:16px 0}
+  .porque h3{font-size:16px;margin-bottom:8px;display:flex;align-items:center;gap:8px}
+  .porque p{font-size:14px;margin:0 0 10px;color:#444}
+  .porque p:last-child{margin-bottom:0}
+
+  .garantia{display:flex;gap:12px;align-items:center;background:#f1f8f2;border:1px solid #cfe8d4;border-radius:8px;padding:14px;margin:16px 0}
+  .garantia .ico{font-size:34px}
+  .garantia p{font-size:14px;margin:0;color:#2c5234}
+
+  .trust{display:flex;justify-content:center;gap:18px;flex-wrap:wrap;font-size:12px;color:var(--cinza);margin-top:14px}
+  .trust span{display:flex;align-items:center;gap:5px}
+
+  .disclaimer{font-size:11px;color:#999;text-align:center;max-width:680px;margin:10px auto 0;padding:0 16px;line-height:1.6}
+  footer{background:#222;color:#999;font-size:11px;text-align:center;padding:22px 16px;margin-top:24px}
+
+  @media(max-width:600px){
+    .card h2{font-size:22px}
+    .card p,.lista li{font-size:16px}
+    .preco .valor{font-size:42px}
+  }
+</style>
+</head>
+<body>
+
+  <div class="topbar">🔒 Conteúdo informativo · Leitura segura</div>
+  <div class="masthead"><div class="logo">FATO<span>URGENTE</span></div></div>
+
+  <!-- PROGRESSO -->
+  <div class="progress-wrap">
+    <div class="progress-label">Etapa <span id="passo-atual">1</span> de 4</div>
+    <div class="progress-bar"><div class="progress-fill" id="fill"></div></div>
+  </div>
+
+  <div class="stage">
+
+    <!-- ETAPA 1 -->
+    <div class="card active" id="card-1">
+      <span class="kicker">Continuação da matéria</span>
+      <h2>Antes de mostrar o que a equipe encontrou, entenda por que isso importa para você</h2>
+      <p>Você acabou de ler que, no meio de centenas de arquivos divulgados pelos Estados Unidos, a maioria servia apenas para <strong>dar uma explicação lógica</strong> e encerrar cada caso.</p>
+      <p>Mas alguns casos <strong>resistiram</strong>. E foram justamente esses que os pesquisadores decidiram isolar e estudar a fundo.</p>
+      <div class="quote">"Quando você tira da frente tudo o que tem explicação, sobra um punhado de registros. E é nesse punhado que mora o problema."</div>
+      <p>Um desses registros tem ligação direta com o Brasil — e com algo que <strong>voltou a acontecer há poucas semanas</strong>.</p>
+      <button class="btn btn-red" onclick="proximo()">Ver o que eles encontraram →</button>
+      <div class="btn-sub">Leva menos de 2 minutos</div>
+    </div>
+
+    <!-- ETAPA 2 -->
+    <div class="card" id="card-2">
+      <span class="kicker">O padrão que se repete</span>
+      <h2>Tudo aponta para o mesmo lugar: o Paraná</h2>
+      <p>Ao cruzar os casos sem explicação, os pesquisadores afirmam ter notado algo que se repetia há quase 80 anos numa mesma região do Brasil.</p>
+      <ul class="lista">
+        <li><strong>1947</strong> — agricultor relata objeto em forma de cúpula pousando perto da lavoura</li>
+        <li><strong>1986</strong> — a "Noite dos OVNIs" mobiliza testemunhas em Maringá</li>
+        <li><strong>1996</strong> — dezenas de moradores relatam o mesmo, na mesma madrugada, em Curitiba</li>
+        <li><strong>2026</strong> — aconteceu de novo. E desta vez, foi filmado.</li>
+      </ul>
+      <div class="imgbox">
+        <img src="ovniparana.png" alt="Registro de luzes não identificadas sobre área de serra">
+        <div class="lockwrap"><div class="lock">🔒</div>Um dos registros analisados quadro a quadro pela equipe — imagens completas no material</div>
+      </div>
+      <p>Semanas atrás, em <strong>Campo Largo (PR)</strong>, luzes piscando em azul, verde e turquesa foram registradas no céu. Mais de 200 animais entraram em pânico. Uma cerca foi derrubada. E a resposta oficial foi a mesma de sempre: <strong>"não havia nada nos radares"</strong>.</p>
+      <button class="btn btn-red" onclick="proximo()">Isso me arrepiou. Continuar →</button>
+    </div>
+
+    <!-- ETAPA 3 -->
+    <div class="card" id="card-3">
+      <span class="kicker">Por que reuniram tudo</span>
+      <h2>O problema: estava tudo espalhado, em inglês e impossível de entender</h2>
+      <p>Os arquivos americanos, os casos antigos do Paraná, o que aconteceu agora em Campo Largo, as explicações oficiais... cada parte estava num lugar, num idioma, num formato diferente.</p>
+      <p>Foi por isso que a equipe reuniu <strong>tudo em um único material</strong>, traduzido e explicado em português simples — para qualquer pessoa entender o que está realmente acontecendo. Veja o que está dentro:</p>
+      <ul class="lista">
+        <li>Os principais arquivos liberados pelos EUA, explicados em português</li>
+        <li>Os casos que ficaram <strong>sem explicação</strong> — e por que incomodam tanto</li>
+        <li>A linha do tempo completa do Paraná, de 1947 até Campo Largo</li>
+        <li>A análise que conecta os pontos — você lê os fatos e tira sua conclusão</li>
+        <li>O que os pesquisadores esperam que venha no <strong>próximo lote</strong> de arquivos</li>
+      </ul>
+      <div class="quote">"Não pedimos que você acredite em nada. Pedimos que você veja os fatos organizados — e decida sozinho."</div>
+      <button class="btn btn-red" onclick="proximo()">Quero ter acesso a esse material →</button>
+    </div>
+
+    <!-- ETAPA 4 — OFERTA -->
+    <div class="card" id="card-4">
+      <div class="oferta-head">
+        <span class="selo-oferta">🔓 ACESSO LIBERADO</span>
+      </div>
+      <img src="ebookcapa.png" alt="Capa do material Arquivos OVNI's" class="mock-img">
+      <h2 style="text-align:center">Tudo o que foi revelado — e o que tentaram esconder — em um só material</h2>
+      <p style="text-align:center">Acesso imediato e 100% online. Leia no celular, tablet ou computador, quando e onde quiser.</p>
+
+      <div class="timer-box">
+        <div class="t-label">⏰ Enquanto o assunto está em alta, o acesso sai por:</div>
+        <div class="timer" id="timer">10:00</div>
+      </div>
+
+      <div class="preco">
+        <div class="de">De R$ 97,00</div>
+        <div class="por">por apenas</div>
+        <div class="valor">R$ 27</div>
+        <div class="parc">ou 3x de R$ 9,90 · pagamento único, sem mensalidade</div>
+      </div>
+
+      <a href="https://pay.hub.la/34wAgWvONaUIIYt3qXgr" class="btn btn-green">Garantir meu acesso agora →</a>
+      <div class="btn-sub">Acesso enviado na hora para o seu e-mail</div>
+
+      <div class="porque">
+        <h3>🔎 Por que cobramos pelo material?</h3>
+        <p>Este conteúdo foi desenvolvido por uma equipe de pesquisadores independentes que dedica horas analisando cada arquivo, cruzando documentos e traduzindo tudo para o português — um trabalho que não tem nenhum apoio oficial.</p>
+        <p>O valor que você investe é o que nos permite continuar nesse trabalho: seguir acompanhando os próximos arquivos, investigar novos casos e manter tudo organizado e acessível para qualquer pessoa entender. É assim que o nosso trabalho continua de pé.</p>
+      </div>
+
+      <div class="garantia">
+        <div class="ico">🛡️</div>
+        <p><strong>Garantia de 7 dias.</strong> Se você achar que não valeu a pena, é só pedir o reembolso. Devolvemos 100% do valor, sem perguntas.</p>
+      </div>
+
+      <div class="trust">
+        <span>🔒 Compra segura</span>
+        <span>⚡ Acesso imediato</span>
+        <span>💳 Pix ou cartão</span>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="disclaimer">
+    Conteúdo de caráter informativo e publicitário. As análises e interpretações são de responsabilidade de seus autores e não constituem afirmação oficial de qualquer órgão governamental. Existem vídeos e relatos públicos sobre os casos citados, mas não há confirmação técnica oficial de origem não humana. Cada pessoa deve formar sua própria opinião.
+  </div>
+  <footer>© <span id="ano"></span> FatoUrgente · Todos os direitos reservados</footer>
+
+<script>
+  let passo=1;
+  const total=4;
+  function render(){
+    document.querySelectorAll('.card').forEach(c=>c.classList.remove('active'));
+    document.getElementById('card-'+passo).classList.add('active');
+    document.getElementById('passo-atual').textContent=passo;
+    document.getElementById('fill').style.width=(passo/total*100)+'%';
+    window.scrollTo({top:0,behavior:'smooth'});
+    if(passo===total) iniciarTimer();
+  }
+  function proximo(){ if(passo<total){passo++;render();} }
+
+  // Timer de escassez (10 min) — só inicia na etapa da oferta
+  let timerOn=false;
+  function iniciarTimer(){
+    if(timerOn) return; timerOn=true;
+    let s=600;
+    const el=document.getElementById('timer');
+    const id=setInterval(()=>{
+      s--;
+      const m=String(Math.floor(s/60)).padStart(2,'0');
+      const ss=String(s%60).padStart(2,'0');
+      el.textContent=m+':'+ss;
+      if(s<=0){clearInterval(id);el.textContent='00:00';}
+    },1000);
+  }
+
+  document.getElementById('ano').textContent=new Date().getFullYear();
+</script>
+</body>
+</html>
